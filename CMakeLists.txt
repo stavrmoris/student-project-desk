@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.21)
+project(StudentProjectDesk VERSION 1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(MSVC)
+    add_compile_options(/W4 /utf-8)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core)
+add_library(desk_core src/model.cpp)
+target_include_directories(desk_core PUBLIC src)
+target_link_libraries(desk_core PUBLIC Qt6::Core)
