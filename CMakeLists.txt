@@ -11,7 +11,7 @@ else()
 endif()
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Sql)
-add_library(desk_core src/model.cpp src/service.cpp src/store.cpp)
+add_library(desk_core src/model.cpp src/service.cpp src/store.cpp src/demo.cpp)
 target_include_directories(desk_core PUBLIC src)
 target_link_libraries(desk_core PUBLIC Qt6::Core Qt6::Sql)
 
