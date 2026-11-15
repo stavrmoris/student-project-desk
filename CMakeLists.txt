@@ -10,10 +10,19 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Sql)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Sql Widgets)
 add_library(desk_core src/model.cpp src/service.cpp src/store.cpp src/demo.cpp)
 target_include_directories(desk_core PUBLIC src)
 target_link_libraries(desk_core PUBLIC Qt6::Core Qt6::Sql)
+
+add_library(desk_widgets src/window.cpp src/forms.cpp)
+target_link_libraries(desk_widgets PUBLIC desk_core Qt6::Widgets)
+add_executable(StudentProjectDesk MACOSX_BUNDLE WIN32 src/main.cpp)
+target_link_libraries(StudentProjectDesk PRIVATE desk_widgets)
+set_target_properties(StudentProjectDesk PROPERTIES
+    MACOSX_BUNDLE_BUNDLE_NAME "Учебные проекты"
+    MACOSX_BUNDLE_GUI_IDENTIFIER "local.coursework.studentprojectdesk"
+)
 
 include(CTest)
 if(BUILD_TESTING)
