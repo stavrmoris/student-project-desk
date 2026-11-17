@@ -17,6 +17,12 @@ target_link_libraries(desk_core PUBLIC Qt6::Core Qt6::Sql)
 
 add_library(desk_widgets src/window.cpp src/forms.cpp)
 target_link_libraries(desk_widgets PUBLIC desk_core Qt6::Widgets)
+qt_add_resources(desk_widgets embedded_style
+    PREFIX "/desk"
+    BASE src
+    FILES src/desk.qss src/chevron.png
+)
+
 add_executable(StudentProjectDesk MACOSX_BUNDLE WIN32 src/main.cpp)
 target_link_libraries(StudentProjectDesk PRIVATE desk_widgets)
 set_target_properties(StudentProjectDesk PROPERTIES
