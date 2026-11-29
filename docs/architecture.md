@@ -38,3 +38,9 @@ The app saves all records in one transaction. This is simple for small student p
 ## Tests
 
 `desk_tests` checks project rules, reopening a database, rollback and version conflicts. `window_tests` uses the forms to create a student, finish a task and close a project. Run both with `ctest --test-dir build --output-on-failure`.
+
+## Coverage
+
+Run `sh scripts/coverage.sh` to build the app and measure test coverage. The HTML report is in `build-coverage/report/index.html`. The text summmary is in `build-coverage/report/summary.txt`.
+
+The report includes the project code linked to the test programs. It skips `main.cpp`, test code, generated files and Qt libraries.
