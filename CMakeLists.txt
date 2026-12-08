@@ -55,7 +55,7 @@ endif()
 
 find_package(Doxygen QUIET OPTIONAL_COMPONENTS dot)
 if(Doxygen_FOUND)
-    set(DOXYGEN_PROJECT_NAME "Учебные проекты")
+    set(DOXYGEN_PROJECT_NAME "Student Project Desk")
     set(DOXYGEN_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/docs")
     set(DOXYGEN_GENERATE_LATEX NO)
     set(DOXYGEN_DOTFILE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/docs")
