@@ -13,7 +13,7 @@ The app keeps students, projects, teams, tasks and results. In normal use it sav
 
 The Strategy pattern puts different ways to do a job behind one interface. The client can work with any of them through that interface.
 
-`ProjectService` calls `load` and `save` through a `ProjectStore` reference. `SqliteStore` keeps the data on disk. `MemoryStore` keeps it in memory. The app picks the store at startup. The service call stay the same because C++ uses virtual functions to select the right implementation.
+`ProjectService` calls `load` and `save` through a `ProjectStore` reference. `SqliteStore` keeps the data on disk. `MemoryStore` keeps it in memory. The app picks the store at startup. The service calls stay the same because C++ uses virtual functions to select the right implementation.
 
 ## Class diagram
 
@@ -41,6 +41,6 @@ The app saves all records in one transaction. This is simple for small student p
 
 ## Coverage
 
-Run `sh scripts/coverage.sh` to build the app and measure test coverage. The HTML report is in `build-coverage/report/index.html`. The text summmary is in `build-coverage/report/summary.txt`.
+Run `sh scripts/coverage.sh` to build the app and measure test coverage. The HTML report is in `build-coverage/report/index.html`. The text summary is in `build-coverage/report/summary.txt`.
 
 The report includes the project code linked to the test programs. It skips `main.cpp`, test code, generated files and Qt libraries.

@@ -2,48 +2,84 @@
 
 This is a desktop app for student projects. It uses C++17, Qt Widgets and SQLite. You can add students, make teams, assign tasks and record the results.
 
-## Run on macOS
+## Build and run
 
-Start the app from the project folder. Use sample data to try the app:
+Run these commands from the folder that contains `CMakeLists.txt`.
+You need CMake 3.21 or later, a C++17 compiler, and Qt 6.5 or later with Widgets, Sql, Test, and the QSQLITE driver.
+
+### macOS
+
+Install Xcode Command Line Tools and Homebrew. Then run:
+
+```sh
+brew install cmake qtbase
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)"
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+open build/StudentProjectDesk.app
+```
+
+To open the app with sample data:
 
 ```sh
 open -n build/StudentProjectDesk.app --args --sample
 ```
 
-Open the normal app to save your work in SQLite:
+### Windows
 
-```sh
-open build/StudentProjectDesk.app
-```
-
-Use `--database /path/to/projects.sqlite3` to choose another file. By default the app stores the database in the folder from `QStandardPaths::AppLocalDataLocation`. Changes to sample data stay in memory until you close the app.
-
-## Build and test
-
-You need CMake 3.21 or later, a C++17 compiler and Qt 6.5 or later with Widgets, Sql, Test and the QSQLITE driver. Instal Doxygen and Graphviz to build the docs with diagrams.
-
-### macOS with Homebrew Qt
-
-```sh
-cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)"
-cmake --build build
-ctest --test-dir build --output-on-failure
-cmake --build build --target docs
-open build/docs/html/index.html
-```
-
-### Windows with MSVC
-
-Open Developer PowerShell for VS. Change the Qt path to match your local setup.
+Install Visual Studio 2022 with the **Desktop development with C++** workload and CMake. In the Qt installer, select the **MSVC 2022 64-bit** kit. Open Developer PowerShell for VS 2022 and replace the example Qt path with your installation path.
 
 ```powershell
-cmake -S . -B build -DCMAKE_PREFIX_PATH="C:/Qt/6.x.x/msvc2022_64"
-cmake --build build --config Release
-$env:Path = "C:\Qt\6.x.x\msvc2022_64\bin;$env:Path"
+$qt = "C:/Qt/6.8.3/msvc2022_64"
+$env:Path = "$qt/bin;$env:Path"
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="$qt"
+cmake --build build --config Release --parallel
 ctest --test-dir build -C Release --output-on-failure
-cmake --build build --target docs
+.\build\Release\StudentProjectDesk.exe
+```
+
+To open the app with sample data:
+
+```powershell
 .\build\Release\StudentProjectDesk.exe --sample
 ```
+
+The commands above use Qt from the current PowerShell session. To prepare the built app for another Windows PC, deploy the Qt DLLs and plugins with [windeployqt](https://doc.qt.io/qt-6/windows-deployment.html).
+
+### Linux
+
+Example for Debian 13. Install the Qt development files and the SQLite driver:
+
+```sh
+sudo apt update
+sudo apt install build-essential cmake qt6-base-dev libqt6sql6-sqlite
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+./build/StudentProjectDesk
+```
+
+To open the app with sample data:
+
+```sh
+./build/StudentProjectDesk --sample
+```
+
+Use a desktop session to open the window. If your Linux distribution ships an older Qt, such as Qt 6.4 in Ubuntu 24.04, install Qt 6.5 or later separately. Add `-DCMAKE_PREFIX_PATH="/path/to/Qt/kit"` to the first CMake command.
+
+### App data
+
+The normal app saves data in `projects.sqlite3` in the folder from `QStandardPaths::AppLocalDataLocation`. Use `--database <file>` to choose another file. Changes made with `--sample` stay in memory until you close the app.
+
+## Build the documentation
+
+Install Doxygen and Graphviz and make sure `doxygen` and `dot` are on your PATH. Run the configure command for your platform again, then run:
+
+```sh
+cmake --build build --target docs
+```
+
+Open `build/docs/html/index.html` in a browser.
 
 ## Coverage on macOS
 
