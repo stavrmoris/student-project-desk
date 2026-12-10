@@ -1,8 +1,8 @@
 digraph ProjectDesk {
-    graph [rankdir=TB, bgcolor="transparent", nodesep=0.25, ranksep=0.72, pad=0.15];
+    graph [rankdir=TB, bgcolor="transparent", nodesep=0.52, ranksep=0.88, pad=0.2];
     node [shape=record, style=filled, fillcolor="#f4f5fb", color="#67718d",
-          fontname="Helvetica", fontsize=11, margin="0.14,0.08"];
-    edge [color="#4a5672", fontname="Helvetica", fontsize=10, arrowsize=0.8];
+          fontname="Helvetica", fontsize=13, margin="0.14,0.08"];
+    edge [color="#4a5672", fontname="Helvetica", fontsize=11, arrowsize=0.8, labeldistance=1.6];
 
     MainWindow [label="{MainWindow|windows and forms}"];
     ProjectService [label="{ProjectService|project actions}"];
@@ -10,11 +10,11 @@ digraph ProjectDesk {
     SqliteStore [label="SqliteStore"];
     MemoryStore [label="MemoryStore"];
     Workspace [label="{Workspace|data snapshot}"];
-    Student [label="Student"];
-    Project [label="Project"];
-    TeamMember [label="TeamMember"];
-    Task [label="Task"];
-    Result [label="Result"];
+    Student [shape=box, label="Student"];
+    Project [shape=box, label="Project"];
+    TeamMember [shape=box, label="TeamMember"];
+    Task [shape=box, label="Task"];
+    Result [shape=box, label="Result"];
 
     { rank=same; SqliteStore; MemoryStore; Workspace; }
 
@@ -23,12 +23,15 @@ digraph ProjectDesk {
     SqliteStore -> ProjectStore [arrowhead=empty];
     MemoryStore -> ProjectStore [arrowhead=empty];
     ProjectService -> Workspace [dir=both, arrowtail=diamond, arrowhead=none];
-    Workspace -> Student [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..*"];
-    Workspace -> Project [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..*"];
-    Project -> TeamMember [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..*"];
-    Project -> Task [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..*"];
-    Project -> Result [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..1"];
-    Task -> Result [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..1"];
-    TeamMember -> Student [style=dashed, label="by ID", constraint=false];
-    Task -> Student [style=dashed, label="owner ID", constraint=false];
+    { rank=same; Task -> TeamMember [style=invis]; }
+    { rank=same; Result -> Student [style=invis]; }
+
+    Workspace -> Project [dir=back, arrowtail=diamond, headlabel="0..*"];
+    Workspace:e -> Student:e [dir=back, arrowtail=diamond, headlabel="0..*", minlen=3];
+    Project -> Task [dir=back, arrowtail=diamond, headlabel="0..*"];
+    Project -> TeamMember [dir=back, arrowtail=diamond, headlabel="0..*"];
+    Project:w -> Result:nw [dir=back, arrowtail=diamond, headlabel="0..1"];
+    Task -> Result [dir=back, arrowtail=diamond, headlabel="0..1"];
+    Task:se -> Student:nw [style=dashed, label="assignee ID"];
+    TeamMember:s -> Student:n [style=dashed, label="student ID"];
 }

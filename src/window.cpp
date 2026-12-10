@@ -240,6 +240,7 @@ QWidget* MainWindow::createProjectsPage()
     actions->addWidget(projectStatus_);
     actions->addStretch();
     editProject_ = button(QStringLiteral("Изменить"));
+    editProject_->setObjectName(QStringLiteral("editProject"));
     closeProject_ = button(QStringLiteral("Завершить проект"));
     closeProject_->setObjectName(QStringLiteral("closeProject"));
     for (QPushButton* action : {editProject_, closeProject_}) {
@@ -290,12 +291,14 @@ QWidget* MainWindow::createProjectsPage()
     tasksLayout->setSpacing(10);
     QHBoxLayout* filters = new QHBoxLayout;
     statusFilter_ = new QComboBox;
+    statusFilter_->setObjectName(QStringLiteral("statusFilter"));
     statusFilter_->setAccessibleName(QStringLiteral("Статус задачи"));
     statusFilter_->addItem(QStringLiteral("Все статусы"), -1);
     for (Status status : {Status::Created, Status::InProgress, Status::Done}) {
         statusFilter_->addItem(statusLabel(status), static_cast<int>(status));
     }
     memberFilter_ = new QComboBox;
+    memberFilter_->setObjectName(QStringLiteral("memberFilter"));
     memberFilter_->setAccessibleName(QStringLiteral("Исполнитель задачи"));
     memberFilter_->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
     memberFilter_->setMinimumContentsLength(12);
@@ -317,7 +320,9 @@ QWidget* MainWindow::createProjectsPage()
     tasksLayout->addWidget(tasks_, 1);
     QHBoxLayout* taskTools = new QHBoxLayout;
     viewTask_ = button(QStringLiteral("Открыть"));
+    viewTask_->setObjectName(QStringLiteral("viewTask"));
     editTask_ = button(QStringLiteral("Изменить"));
+    editTask_->setObjectName(QStringLiteral("editTask"));
     startTask_ = button(QStringLiteral("В работу"));
     finishTask_ = button(QStringLiteral("Записать результат"));
     startTask_->setObjectName(QStringLiteral("startTask"));
@@ -334,7 +339,9 @@ QWidget* MainWindow::createProjectsPage()
     addMember_ = button(QStringLiteral("+  Участник"), true);
     addMember_->setObjectName(QStringLiteral("newMember"));
     editMember_ = button(QStringLiteral("Изменить роль"));
+    editMember_->setObjectName(QStringLiteral("editMember"));
     removeMember_ = button(QStringLiteral("Исключить"));
+    removeMember_->setObjectName(QStringLiteral("removeMember"));
     teamTools->addWidget(editMember_);
     teamTools->addWidget(removeMember_);
     teamTools->addStretch();

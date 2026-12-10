@@ -17,9 +17,9 @@ The Strategy pattern puts different ways to do a job behind one interface. The c
 
 ## Class diagram
 
-@dotfile class-diagram.dot "User interface, model and data stores"
+![Class diagram of the user interface, model, and data stores](class-diagram.svg)
 
-A filled diamond means ownership. A triangle means inheritance. A dashed arrow shows that one class uses another class.
+A filled diamond means ownership. A triangle means inheritance. A dashed arrow shows a dependency or a reference by ID.
 
 ## Project rules
 

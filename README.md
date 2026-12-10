@@ -81,6 +81,13 @@ cmake --build build --target docs
 
 Open `build/docs/html/index.html` in a browser.
 
+If you edit the [Graphviz diagram source](docs/class-diagram.dot), update the SVG used by the documentation:
+
+```sh
+dot -Gbgcolor=white -Tsvg docs/class-diagram.dot -o docs/class-diagram.svg
+```
+
+
 ## Coverage on macOS
 
 ```sh
@@ -88,7 +95,7 @@ sh scripts/coverage.sh
 open build-coverage/report/index.html
 ```
 
-The text summary is in `build-coverage/report/summary.txt`. The script uses Apple Clang and LLVM from Xcode Command Line Tools.
+The text summary is in `build-coverage/report/summary.txt`. The [latest coverage report](docs/coverage.md) is also in this repository. The script uses Apple Clang and LLVM from Xcode Command Line Tools.
 
 ## Project files
 
